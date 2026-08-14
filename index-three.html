@@ -98,7 +98,7 @@
            overlap the banner above a little, like the reference design */
         @media only screen and (min-width: 992px) {
             .rts-about-area-1 {
-                padding-top: 100px;
+                padding-top: 70px;
             }
         }
 
@@ -125,7 +125,7 @@
             color: #FF9F1A;
         }
         .state-count-title .state-count-label {
-            font-size: 36px;
+            font-size: 50px;
             font-weight: 600;
         }
         @media only screen and (max-width: 767px) {
@@ -142,18 +142,23 @@
         }
 
         /* skill-area-h3 is styled for a dark section elsewhere in the template (white text);
-           this about section has a light background, so darken it here and let it wrap */
+           this about section has a light background, so darken it here; stack one state
+           per row so each row reveals one by one as it's scrolled into view
+           (.rts-slide-up-gsap on each row triggers main.js's per-element scroll animation) */
         .state-list-wrapper {
-            flex-wrap: wrap;
-            row-gap: 15px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
             margin-top: 20px;
-            font-size:25px;
         }
         .state-list-wrapper .single i {
             color: #ffffff;
+            font-size: 26px;
         }
         .state-list-wrapper .single p {
             color: #ffffff;
+            font-size: 32px;
+            font-weight: 600;
         }
 
         /* the spinning circle badge's icon (.speen-shape i) is centered/sized via CSS,
@@ -805,7 +810,7 @@
                 <div class="col-lg-6 order-xl-1 order-lg-1 order-md-2 order-sm-2 order-2">
                     <div class="banner-content-wrapper-three">
                         <h2 class="title rts_hero__title">Dr. <br>
-                            <span class="hero-badge-role">Political Advisor</span>
+                            <span class="hero-badge-role">Political Strategist</span>
                             <span class="hero-small-name">Hiren Ghelani</span>
                         </h2>
                         <p class="disc hero__sub-title">
@@ -885,9 +890,9 @@
                     <div class="text-split-wrap-about scrolltext-wrapper">
                         <div class="text-split scrollingText-two">
                             <h2 class="title">
-                                The Election Stratagy Plan<span> &nbsp;  </span>
-                                  The Election Stratagy Plan<span>   &nbsp; </span>
-                                   The Election Stratagy Plan<span> &nbsp;</span>
+                                The Election Stratagy Planing<span> &nbsp;  </span>
+                                  The Election Stratagy Planing<span>   &nbsp; </span>
+                                   The Election Stratagy Planing<span> &nbsp;</span>
                             </h2>
                         </div>
                     </div>
@@ -910,38 +915,36 @@
                                     <h2 class="title state-count-title">
                                         <span class="state-count-number">8</span><span class="state-count-plus">+</span> <span class="state-count-label">State</span>
                                     </h2>
-                                    <div class="skill-area-h3 state-list-wrapper rts-slide-up-gsap">
-                                        <div class="single">
+                                    <div class="skill-area-h3 state-list-wrapper">
+                                        <div class="single rts-slide-up-gsap">
                                             <i class="fa-regular fa-location-dot"></i>
                                             <p>Gujarat</p>
                                         </div>
-                                        <div class="single">
+                                        <div class="single rts-slide-up-gsap">
                                             <i class="fa-regular fa-location-dot"></i>
                                             <p>Maharashtra</p>
                                         </div>
-                                        <div class="single">
+                                        <div class="single rts-slide-up-gsap">
                                             <i class="fa-regular fa-location-dot"></i>
                                             <p>Karnataka</p>
                                         </div>
-                                        <div class="single">
+                                        <div class="single rts-slide-up-gsap">
                                             <i class="fa-regular fa-location-dot"></i>
                                             <p>Kerala</p>
                                         </div>
-                                    </div>
-                                    <div class="skill-area-h3 state-list-wrapper rts-slide-up-gsap mt--30">
-                                        <div class="single">
+                                        <div class="single rts-slide-up-gsap">
                                             <i class="fa-regular fa-location-dot"></i>
                                             <p>Tamil Nadu</p>
                                         </div>
-                                        <div class="single">
+                                        <div class="single rts-slide-up-gsap">
                                             <i class="fa-regular fa-location-dot"></i>
                                             <p>Punjab</p>
                                         </div>
-                                        <div class="single">
+                                        <div class="single rts-slide-up-gsap">
                                             <i class="fa-regular fa-location-dot"></i>
                                             <p>Haryana</p>
                                         </div>
-                                        <div class="single">
+                                        <div class="single rts-slide-up-gsap">
                                             <i class="fa-regular fa-location-dot"></i>
                                             <p>Goa</p>
                                         </div>
@@ -965,15 +968,15 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="title-area-left-three-large">
-                        <span>Portfolio</span>
-                        <h2 class="title quote">Latest Case Studies</h2>
-                        <p class="left-m-para rts-text-anim">
+                        <!-- <span>Portfolio</span> -->
+                        <h2 class="title quote">Our Inspiring Leaders</h2>
+                        <!-- <p class="left-m-para rts-text-anim">
                             As a web developer, your primary role is to design, develop, and maintain websites <br> and
                             web applications. You will work closely with clients or stakeholders to understand their
                             <br> requirements and create web solutions that meet their needs. Your technical skills will
                             <br> be critical in translating design concepts into functional websites, implementing <br>
                             interactive features, and ensuring smooth user experiences.
-                        </p>
+                        </p> -->
                     </div>
                 </div>
             </div>
@@ -1074,7 +1077,7 @@
                     <!-- wrapper case inner start -->
 
                 </div>
-                <a href="portfolio-one.html" class="learn-more-btn text-center">View All Chief Minister <i
+                <a href="gallery.html" class="learn-more-btn text-center">View All Leaders<i
                         class="fa-solid fa-arrow-up-right"></i></a>
             </div>
         </div>
