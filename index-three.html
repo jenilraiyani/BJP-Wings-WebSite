@@ -142,14 +142,18 @@
         }
 
         /* skill-area-h3 is styled for a dark section elsewhere in the template (white text);
-           this about section has a light background, so darken it here; stack one state
-           per row so each row reveals one by one as it's scrolled into view
-           (.rts-slide-up-gsap on each row triggers main.js's per-element scroll animation) */
+           this about section has a light background, so darken it here; show 2 states
+           per row (wrapping into a new row every 2) instead of one long single column */
         .state-list-wrapper {
-            flex-direction: column;
+            flex-direction: row;
+            flex-wrap: wrap;
             align-items: flex-start;
-            gap: 18px;
+            row-gap: 18px;
+            column-gap: 40px;
             margin-top: 20px;
+        }
+        .state-list-wrapper .single {
+            flex: 0 1 calc(50% - 20px);
         }
         .state-list-wrapper .single i {
             color: #ffffff;
@@ -172,6 +176,299 @@
             width: 50px;
             height: auto;
             border-radius: 50%;
+        }
+
+        /* "7 Strategies" section: a phone mockup in the center showing the app
+           dashboard, flanked by 4 strategy cards on the left and 3 on the right, each
+           connected to the phone by a straight dashed line + arrowhead, with the
+           numbered badge overlapping the card's edge */
+        .phone-strategy-section {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse 60% 55% at 50% 62%, rgba(255, 159, 26, 0.08), transparent 70%), #0E0E0E;
+        }
+        .phone-strategy-section::before,
+        .phone-strategy-section::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background-image: radial-gradient(#FF9F1A 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        .phone-strategy-section::before {
+            top: 0;
+            left: 0;
+            -webkit-mask-image: radial-gradient(circle at top left, #000 0%, transparent 75%);
+            mask-image: radial-gradient(circle at top left, #000 0%, transparent 75%);
+        }
+        .phone-strategy-section::after {
+            bottom: 0;
+            right: 0;
+            -webkit-mask-image: radial-gradient(circle at bottom right, #000 0%, transparent 75%);
+            mask-image: radial-gradient(circle at bottom right, #000 0%, transparent 75%);
+        }
+        .phone-strategy-section .title-area-left-three-large.text-center-strategy {
+            text-align: center;
+            position: relative;
+        }
+        .phone-strategy-section .title-area-left-three-large.text-center-strategy .title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 20px;
+            font-size: 72px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 159, 26, 0.25);
+        }
+        @media only screen and (max-width: 767px) {
+            .phone-strategy-section .title-area-left-three-large.text-center-strategy .title {
+                font-size: 40px;
+            }
+        }
+        .phone-strategy-section .title-area-left-three-large.text-center-strategy .title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #FF9F1A, transparent);
+            box-shadow: 0 0 14px 2px rgba(255, 159, 26, 0.6);
+        }
+        .strategy-cards-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 95px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .strategy-col {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+            flex: 0 1 320px;
+        }
+        .strategy-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            padding: 18px 26px;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            --curve-x: 0px;
+            transform: translateX(var(--curve-x));
+        }
+        .strategy-card:hover {
+            transform: translateX(var(--curve-x)) translateY(-5px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 159, 26, 0.25);
+        }
+        /* a little curve: the two middle cards of each column bow outward slightly
+           instead of sitting in a perfectly straight line */
+        .strategy-col-left .strategy-card:nth-child(2),
+        .strategy-col-left .strategy-card:nth-child(3) {
+            --curve-x: -22px;
+        }
+        .strategy-col-right .strategy-card:nth-child(2) {
+            --curve-x: 22px;
+        }
+        .strategy-col-left .strategy-card {
+            justify-content: flex-start;
+            background-image:
+                linear-gradient(#161616, #161616),
+                linear-gradient(90deg, rgba(255, 159, 26, 0.08), rgba(255, 159, 26, 0.9));
+        }
+        .strategy-col-right .strategy-card {
+            justify-content: flex-end;
+            text-align: right;
+            background-image:
+                linear-gradient(#161616, #161616),
+                linear-gradient(270deg, rgba(255, 159, 26, 0.08), rgba(255, 159, 26, 0.9));
+        }
+        .strategy-card p {
+            color: #fff;
+            font-size: 21px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.35;
+        }
+        .strategy-number {
+            position: absolute;
+            top: 50%;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #FFD285, #FF9F1A 55%, #D97706 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(-50%);
+            box-shadow: 0 0 0 4px #0E0E0E, 0 3px 8px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 159, 26, 0.55);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            z-index: 2;
+            animation: strategyBadgePulse 2.6s ease-in-out infinite;
+        }
+        @keyframes strategyBadgePulse {
+            0%, 100% { box-shadow: 0 0 0 4px #0E0E0E, 0 3px 8px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 159, 26, 0.4); }
+            50% { box-shadow: 0 0 0 4px #0E0E0E, 0 3px 8px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 159, 26, 0.75); }
+        }
+        .strategy-col-left .strategy-number {
+            right: -22px;
+        }
+        .strategy-col-right .strategy-number {
+            left: -22px;
+        }
+        .strategy-line {
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 0;
+            border-top: 2px dashed #FF9F1A;
+            transform: translateY(-50%);
+            filter: drop-shadow(0 0 5px rgba(255, 159, 26, 0.6));
+        }
+        .strategy-line-right {
+            left: calc(100% + 22px);
+        }
+        .strategy-line-right::after {
+            content: "";
+            position: absolute;
+            right: -2px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-style: solid;
+            border-width: 5px 0 5px 8px;
+            border-color: transparent transparent transparent #FF9F1A;
+        }
+        .strategy-line-left {
+            right: calc(100% + 22px);
+        }
+        .strategy-line-left::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-style: solid;
+            border-width: 5px 8px 5px 0;
+            border-color: transparent #FF9F1A transparent transparent;
+        }
+        .strategy-phone-center {
+            position: relative;
+            flex-shrink: 0;
+        }
+        .strategy-phone-center::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 380px;
+            height: 380px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 159, 26, 0.35), rgba(255, 159, 26, 0) 70%);
+            filter: blur(6px);
+            z-index: 0;
+            animation: strategyGlowPulse 4s ease-in-out infinite;
+        }
+        @keyframes strategyGlowPulse {
+            0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+        }
+        .phone-mockup {
+            position: relative;
+            z-index: 1;
+            width: 260px;
+            height: 540px;
+            background: linear-gradient(155deg, #2c2c2c, #0a0a0a 55%);
+            border-radius: 42px;
+            padding: 14px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 50px rgba(255, 159, 26, 0.12);
+            flex-shrink: 0;
+        }
+        .phone-mockup-notch {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 22px;
+            background: #141414;
+            border-radius: 0 0 16px 16px;
+            z-index: 2;
+        }
+        .phone-mockup-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .phone-mockup-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+        .phone-mockup-screen::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: skewX(-18deg);
+            animation: strategyPhoneShine 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes strategyPhoneShine {
+            0% { left: -60%; }
+            35%, 100% { left: 140%; }
+        }
+        @media only screen and (max-width: 991px) {
+            .strategy-cards-wrap {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .strategy-col {
+                max-width: 340px;
+                width: 100%;
+            }
+            .strategy-col-right .strategy-card {
+                justify-content: flex-start;
+                text-align: left;
+            }
+            .strategy-col-left .strategy-number {
+                right: -14px;
+            }
+            .strategy-col-right .strategy-number {
+                left: -14px;
+            }
+            .strategy-line {
+                display: none;
+            }
+            .strategy-phone-center {
+                order: -1;
+            }
+        }
+        @media only screen and (max-width: 575px) {
+            .phone-mockup {
+                width: 220px;
+                height: 460px;
+            }
         }
     </style>
 </head>
@@ -969,7 +1266,7 @@
                 <div class="col-lg-12">
                     <div class="title-area-left-three-large">
                         <!-- <span>Portfolio</span> -->
-                        <h2 class="title quote">Our Inspiring Leaders</h2>
+                        <h2 class="title quote">Our Stratagy Planer</h2>
                         <!-- <p class="left-m-para rts-text-anim">
                             As a web developer, your primary role is to design, develop, and maintain websites <br> and
                             web applications. You will work closely with clients or stakeholders to understand their
@@ -1077,7 +1374,7 @@
                     <!-- wrapper case inner start -->
 
                 </div>
-                <a href="gallery.html" class="learn-more-btn text-center">View All Leaders<i
+                <a href="gallery.html" class="learn-more-btn text-center">View All<i
                         class="fa-solid fa-arrow-up-right"></i></a>
             </div>
         </div>
@@ -1085,84 +1382,96 @@
     <!-- case studies end -->
 
     <!-- strategies section start -->
-    <div class="rts-case-studies-three rts-portfolio-grid-area column rts-section-gap case-three-bg">
+    <div class="rts-case-studies-three rts-section-gap case-three-bg phone-strategy-section">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="title-area-left-three-large">
+                    <div class="title-area-left-three-large text-center-strategy">
                         <h2 class="title quote">7 Strategies</h2>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="container-140 mt--60">
-            <div class="row g-0 separetor-portfolio-bottom">
-                <div class="col-lg-4 col-md-6 col-sm-12 col-12">
-                    <!-- single portfolio area start -->
-                    <div class="signle-portfolio-style-four-inner">
-                        <a href="assets/img/GGP Making (84).png" class="thumbnail rts-slide-up-gsap">
-                            <img src="assets/img/GGP Making (84).png" alt="Strategy 1">
-                        </a>
+            <div class="strategy-cards-wrap">
+                <div class="strategy-col strategy-col-left">
+                    <div class="strategy-card">
+                        <p>100% Voter Reach</p>
+                        <span class="strategy-number">1</span>
+                        <span class="strategy-line strategy-line-right"></span>
                     </div>
-                    <!-- single portfolio area end -->
+                    <div class="strategy-card">
+                        <p>Ease for Karyakarta</p>
+                        <span class="strategy-number">2</span>
+                        <span class="strategy-line strategy-line-right"></span>
+                    </div>
+                    <div class="strategy-card">
+                        <p>Confirmed Voter List</p>
+                        <span class="strategy-number">3</span>
+                        <span class="strategy-line strategy-line-right"></span>
+                    </div>
+                    <div class="strategy-card">
+                        <p>Strategic Planning of Beneficiaries</p>
+                        <span class="strategy-number">4</span>
+                        <span class="strategy-line strategy-line-right"></span>
+                    </div>
                 </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 col-12">
-                    <!-- single portfolio area start -->
-                    <div class="signle-portfolio-style-four-inner">
-                        <a href="assets/img/GGP Making (85).png" class="thumbnail rts-slide-up-gsap">
-                            <img src="assets/img/GGP Making (85).png" alt="Strategy 2">
-                        </a>
+                <div class="strategy-phone-center">
+                    <div class="phone-mockup">
+                        
+                        <div class="phone-mockup-screen">
+                            <img src="assets/img/main_dash (2).jpeg" alt="BJP Wings App Dashboard">
+                        </div>
                     </div>
-                    <!-- single portfolio area end -->
                 </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 col-12">
-                    <!-- single portfolio area start -->
-                    <div class="signle-portfolio-style-four-inner">
-                        <a href="assets/img/GGP Making (86).png" class="thumbnail rts-slide-up-gsap">
-                            <img src="assets/img/GGP Making (86).png" alt="Strategy 3">
-                        </a>
+                <div class="strategy-col strategy-col-right">
+                    <div class="strategy-card">
+                        <span class="strategy-line strategy-line-left"></span>
+                        <span class="strategy-number">5</span>
+                        <p>Survey Reports &amp; Analysis</p>
                     </div>
-                    <!-- single portfolio area end -->
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 col-12">
-                    <!-- single portfolio area start -->
-                    <div class="signle-portfolio-style-four-inner">
-                        <a href="assets/img/GGP Making (87).png" class="thumbnail rts-slide-up-gsap">
-                            <img src="assets/img/GGP Making (87).png" alt="Strategy 4">
-                        </a>
+                    <div class="strategy-card">
+                        <span class="strategy-line strategy-line-left"></span>
+                        <span class="strategy-number">6</span>
+                        <p>Youth + Social Media Strategy</p>
                     </div>
-                    <!-- single portfolio area end -->
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 col-12">
-                    <!-- single portfolio area start -->
-                    <div class="signle-portfolio-style-four-inner">
-                        <a href="assets/img/GGP Making (88).png" class="thumbnail rts-slide-up-gsap">
-                            <img src="assets/img/GGP Making (88).png" alt="Strategy 5">
-                        </a>
+                    <div class="strategy-card">
+                        <span class="strategy-line strategy-line-left"></span>
+                        <span class="strategy-number">7</span>
+                        <p>LIVE Voting Day Strategy</p>
                     </div>
-                    <!-- single portfolio area end -->
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 col-12">
-                    <!-- single portfolio area start -->
-                    <div class="signle-portfolio-style-four-inner">
-                        <a href="assets/img/GGP Making (89).png" class="thumbnail rts-slide-up-gsap">
-                            <img src="assets/img/GGP Making (89).png" alt="Strategy 6">
-                        </a>
-                    </div>
-                    <!-- single portfolio area end -->
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 col-12">
-                    <!-- single portfolio area start -->
-                    <div class="signle-portfolio-style-four-inner">
-                        <a href="assets/img/GGP Making (90).png" class="thumbnail rts-slide-up-gsap">
-                            <img src="assets/img/GGP Making (90).png" alt="Strategy 7">
-                        </a>
-                    </div>
-                    <!-- single portfolio area end -->
                 </div>
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+            gsap.registerPlugin(ScrollTrigger);
+
+            var wrap = document.querySelector('.strategy-cards-wrap');
+            if (!wrap) return;
+
+            var tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: wrap,
+                    start: 'top 80%',
+                    toggleActions: 'restart none none reverse'
+                }
+            });
+
+            tl.from(wrap.querySelector('.phone-mockup'), {
+                scale: 0.7, opacity: 0, duration: 0.8, ease: 'back.out(1.4)'
+            }, 0)
+                .from(wrap.querySelectorAll('.strategy-col-left .strategy-card'), {
+                    x: -60, opacity: 0, duration: 0.6, stagger: 0.12, ease: 'power2.out', clearProps: 'transform'
+                }, 0.1)
+                .from(wrap.querySelectorAll('.strategy-col-right .strategy-card'), {
+                    x: 60, opacity: 0, duration: 0.6, stagger: 0.12, ease: 'power2.out', clearProps: 'transform'
+                }, 0.1)
+                .from(wrap.querySelectorAll('.strategy-line'), {
+                    scaleX: 0, duration: 0.4, stagger: 0.08, ease: 'power1.out'
+                }, 0.3);
+        });
+    </script>
     <!-- strategies section end -->
 
     <!-- rts service area starrt -->
